@@ -1,0 +1,161 @@
+<!--
+  Atlas mobile trip site. Las Vegas.
+  Brand: AI-First v1.0.
+  Status: scaffold. Dates and details to be populated by Atlas's next Heartbeat run.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1A1A">
+<title>Las Vegas Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#EE5A1F;--orange-ink:#B7390A;--charcoal:#1A1A1A;--navy:#0F1C2E;--bronze:#B08D57;--white:#FFFFFF;--gray-70:#595959;--gray-50:#8C8C8C;--gray-20:#D9D9D9;--gray-05:#F2F2F2;--status-green:#2F5D3A;--status-amber:#8F6B1C;--status-red:#A32929;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--radius:10px;--radius-lg:14px;--shadow-sm:0 1px 2px rgba(26,26,26,.06);--shadow-md:0 2px 10px rgba(26,26,26,.08);--max-w:640px}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--charcoal);background:var(--gray-05);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,svg{display:block;max-width:100%}
+  a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:2px}a:hover{color:var(--orange)}
+  .page{max-width:var(--max-w);margin:0 auto;padding:0 0 48px;background:var(--gray-05)}
+  .site-header{position:relative;color:var(--white);background:var(--charcoal);padding:28px 20px 32px;overflow:hidden}
+  .site-header .neural{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+  .site-header .brand-rule{display:inline-block;width:36px;height:3px;background:var(--orange);margin-bottom:14px}
+  .site-header h1{font-weight:800;letter-spacing:-.01em;font-size:28px;line-height:1.1;margin:0 0 6px}
+  .site-header .sub{font-size:14px;color:rgba(255,255,255,.78);margin:0;letter-spacing:.01em}
+  .site-header .controls{position:absolute;top:20px;right:20px;display:flex;gap:8px;align-items:center}
+  .status-pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:var(--white)}
+  .status-pill.green{background:var(--status-green);border-color:transparent}.status-pill.amber{background:var(--status-amber);border-color:transparent}.status-pill.red{background:var(--status-red);border-color:transparent}
+  .refresh-btn{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--orange);color:#fff;border:0;cursor:pointer}.refresh-btn:hover{background:var(--orange-ink)}
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--white);border-bottom:1px solid var(--gray-20)}
+  .glance .cell{padding:12px 10px;text-align:center;border-right:1px solid var(--gray-20)}.glance .cell:last-child{border-right:0}
+  .glance .k{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-70);margin-bottom:3px}
+  .glance .v{font-size:14px;font-weight:700;color:var(--charcoal)}
+  section{padding:20px}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-70);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .section-label::before{content:"";width:18px;height:2px;background:var(--orange)}
+  .section-heading{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--charcoal);margin:0 0 14px}
+  .card{background:var(--white);border:1px solid var(--gray-20);border-radius:var(--radius-lg);padding:16px 16px 14px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+  .card:last-child{margin-bottom:0}.card h3{font-size:16px;font-weight:700;margin:0 0 6px;color:var(--charcoal)}
+  .card .meta{font-size:12px;color:var(--gray-70);letter-spacing:.02em;margin-bottom:8px}.card p{margin:0 0 8px;color:var(--charcoal)}.card p:last-child{margin-bottom:0}
+  .weather{background:var(--navy);color:var(--white);border:0;padding:18px;border-radius:var(--radius-lg);display:flex;gap:14px;align-items:center;margin:0}
+  .weather .icon{font-size:28px;line-height:1;flex-shrink:0}.weather .txt{flex:1}
+  .weather .hdr{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:2px}
+  .weather .hi{font-size:16px;font-weight:700;margin-bottom:2px}.weather .note{font-size:13px;color:rgba(255,255,255,.85)}
+  .update{background:var(--white);border:1px solid var(--gray-20);border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px;margin-bottom:10px}.update:last-child{margin-bottom:0}
+  .update .ts{font-size:12px;font-weight:700;color:var(--orange-ink);margin-bottom:4px;display:block;letter-spacing:.02em}.update p{margin:0;font-size:14px;color:var(--charcoal)}
+  .stack-list{list-style:none;padding:0;margin:0;background:var(--white);border:1px solid var(--gray-20);border-radius:var(--radius-lg);overflow:hidden}
+  .stack-list li{padding:12px 14px;border-bottom:1px solid var(--gray-20);font-size:14px;color:var(--charcoal);display:flex;gap:10px;align-items:flex-start}.stack-list li:last-child{border-bottom:0}
+  .stack-list li .marker{color:var(--orange);font-weight:700;font-size:14px;flex-shrink:0;width:16px}.stack-list li strong{color:var(--charcoal);font-weight:700}
+  .pro-tip{background:var(--white);border:1px solid var(--gray-20);border-left:4px solid var(--bronze);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--charcoal)}
+  .pro-tip strong{font-weight:700}
+  .scaffold{background:var(--white);border:1px dashed var(--gray-50);border-radius:var(--radius-lg);padding:14px 16px;font-size:14px;color:var(--gray-70)}
+  .scaffold strong{color:var(--charcoal)}
+  footer{padding:24px 20px 8px;text-align:center;color:var(--gray-70);font-size:12px;letter-spacing:.02em}
+  footer .sig{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--charcoal);margin-top:6px}
+  footer .sig .dot{color:var(--orange)}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="site-header">
+    <svg class="neural" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#ffffff" stroke-width="1" fill="#ffffff">
+        <line x1="60" y1="40" x2="180" y2="90"/><line x1="180" y1="90" x2="300" y2="50"/>
+        <line x1="300" y1="50" x2="420" y2="110"/><line x1="420" y1="110" x2="560" y2="70"/>
+        <line x1="180" y1="90" x2="240" y2="170"/><line x1="240" y1="170" x2="360" y2="160"/>
+        <line x1="360" y1="160" x2="420" y2="110"/><line x1="360" y1="160" x2="520" y2="180"/>
+        <line x1="520" y1="180" x2="560" y2="70"/><line x1="60" y1="40" x2="120" y2="140"/>
+        <line x1="120" y1="140" x2="240" y2="170"/>
+        <circle cx="60" cy="40" r="5"/><circle cx="180" cy="90" r="7"/><circle cx="300" cy="50" r="4"/>
+        <circle cx="420" cy="110" r="8"/><circle cx="560" cy="70" r="5"/><circle cx="240" cy="170" r="6"/>
+        <circle cx="360" cy="160" r="5"/><circle cx="520" cy="180" r="4"/><circle cx="120" cy="140" r="4"/>
+      </g>
+    </svg>
+    <span class="brand-rule" aria-hidden="true"></span>
+    <h1>Las Vegas Trip</h1>
+    <p class="sub">Dates confirmed on next Atlas run &middot; Jeff</p>
+    <div class="controls">
+      <span class="status-pill amber">Building</span>
+      <button type="button" class="refresh-btn" onclick="location.reload()">Refresh</button>
+    </div>
+  </header>
+
+  <div class="glance">
+    <div class="cell"><span class="k">Climate</span><span class="v">Desert</span></div>
+    <div class="cell"><span class="k">Local time</span><span class="v">PT</span></div>
+    <div class="cell"><span class="k">Currency</span><span class="v">USD</span></div>
+    <div class="cell"><span class="k">Days out</span><span class="v">TBD</span></div>
+  </div>
+
+  <section>
+    <p class="section-label">Forecast</p>
+    <div class="weather card">
+      <span class="icon" aria-hidden="true">&#9728;&#65039;</span>
+      <div class="txt">
+        <div class="hdr">Climate baseline</div>
+        <div class="hi">Warm days, cool nights</div>
+        <div class="note">Exact forecast loads once dates are confirmed.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Atlas Updates</p>
+    <article class="update">
+      <span class="ts">April 18, 2026</span>
+      <p>Trip page staged with the new AI-First design. Atlas will populate flights, lodging, day-by-day, dining, and event picks on the next Heartbeat run once the TripIt itinerary arrives at danley.mac@gmail.com.</p>
+    </article>
+  </section>
+
+  <section>
+    <p class="section-label">Airport Transit</p>
+    <div class="scaffold"><strong>Atlas is building this.</strong> Flight numbers, LAS arrival and return, rideshare versus Monorail recommendation, and Strip-vs-Downtown transit times publish as soon as the itinerary is parsed.</div>
+  </section>
+
+  <section>
+    <p class="section-label">Itinerary</p>
+    <h2 class="section-heading">Day by day</h2>
+    <div class="scaffold"><strong>Atlas is building this.</strong> Day-by-day blocks appear here once flights and lodging are confirmed.</div>
+  </section>
+
+  <section>
+    <p class="section-label">Events</p>
+    <h2 class="section-heading">What is in town</h2>
+    <div class="scaffold"><strong>Atlas is scanning.</strong> Concerts from Jeff's watchlist (Metallica, Eric Church, GNR, Seether, FFDP, NIN), Sphere residencies, Fremont Street shows, and UFC or major sports in-window will list here.</div>
+  </section>
+
+  <section>
+    <p class="section-label">Tip</p>
+    <div class="pro-tip"><strong>Pro tip:</strong> Vegas hotel resort fees are almost always extra on top of the room rate. When Atlas finalizes lodging, the receipt plan will break out room, resort fee, and parking separately so expense reconciliation is clean.</div>
+  </section>
+
+  <section>
+    <p class="section-label">Dining</p>
+    <h2 class="section-heading">Ranked picks</h2>
+    <div class="scaffold"><strong>Atlas is building this.</strong> Dining slots and top picks (with defended rationale) will publish once the daily schedule is known. Starbucks fallback is already logged if no strong local coffee sits near lodging.</div>
+  </section>
+
+  <section>
+    <p class="section-label">Local Tips</p>
+    <ul class="stack-list">
+      <li><span class="marker">&#9679;</span><span><strong>LAS layout:</strong> Terminal 1 runs domestic non-Southwest; Terminal 3 runs Southwest and international. Confirm on the boarding pass before heading to curb.</span></li>
+      <li><span class="marker">&#9679;</span><span><strong>Strip distances deceive:</strong> "Next hotel over" is often a mile. Plan rideshare for any walk longer than fifteen minutes in summer.</span></li>
+      <li><span class="marker">&#9679;</span><span><strong>Hydrate:</strong> Dry heat accelerates dehydration. Water bottle in the room on arrival, refill before heading out.</span></li>
+      <li><span class="marker">&#9679;</span><span><strong>Cashless is fine:</strong> Every hotel, venue, and restaurant takes cards. Cash is only useful for valet and housekeeping tips.</span></li>
+      <li><span class="marker">&#9679;</span><span><strong>Marriott Bonvoy in market:</strong> Aria, Cosmopolitan, Vdara, Delano, and the new Fontainebleau all participate. Atlas weights these when staging lodging options.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>Last updated: April 18, 2026</div>
+    <div>Tap Refresh for latest info.</div>
+    <div class="sig">Atlas<span class="dot">.</span> for Jeff</div>
+  </footer>
+
+</main>
+</body>
+</html>
